@@ -15,6 +15,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { translateAuthError } from "@/lib/authErrors";
+import { useDemo } from "@/contexts/DemoContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { 
   ArrowLeft, 
   ArrowRight, 
@@ -47,6 +49,8 @@ type EnrollFormData = z.infer<typeof enrollSchema>;
 export default function PilotEnroll() {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { enableDemo } = useDemo();
+  const { language } = useLanguage();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -175,6 +179,12 @@ export default function PilotEnroll() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            <Button asChild variant="outline" className="w-full">
+              <Link to="/dashboard?demo=true" onClick={enableDemo}>
+                {language === 'el' ? 'Παράλειψη εγγραφής' : 'Skip registration'}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
             <Button 
               className="w-full" 
               onClick={() => navigate('/pilot/waitlist')}
@@ -207,7 +217,12 @@ export default function PilotEnroll() {
             Πίσω
           </Button>
           <Logo size="sm" />
-          <div className="w-16" />
+          <Button asChild variant="ghost" size="sm" className="text-primary">
+            <Link to="/dashboard?demo=true" onClick={enableDemo}>
+              {language === 'el' ? 'Παράλειψη' : 'Skip'}
+              <ArrowRight className="ml-1 h-4 w-4" />
+            </Link>
+          </Button>
         </div>
       </header>
 
