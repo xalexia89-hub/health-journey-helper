@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useDemo } from "@/contexts/DemoContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +22,7 @@ import {
 export default function PilotLanding() {
   const navigate = useNavigate();
   const { enableDemo } = useDemo();
+  const { language } = useLanguage();
   const [enrollmentCount, setEnrollmentCount] = useState<number>(0);
   const [maxUsers, setMaxUsers] = useState<number>(100);
   const [isPilotFull, setIsPilotFull] = useState(false);
@@ -106,10 +108,25 @@ export default function PilotLanding() {
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <Logo size="md" />
+          <div className="flex items-center gap-2">
           <Badge variant="outline" className="bg-warning/10 text-warning border-warning/30 gap-1">
             <FlaskConical className="h-3 w-3" />
             PILOT v1.0
           </Badge>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              enableDemo();
+              navigate('/dashboard?demo=true');
+            }}
+            aria-label={language === 'el' ? 'Skip — είσοδος στην κεντρική σελίδα επίδειξης' : 'Skip — open the demo home page'}
+            className="gap-1 text-primary"
+          >
+            Skip
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+          </div>
         </div>
       </header>
 

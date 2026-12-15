@@ -21,12 +21,13 @@ export function PatientLayout() {
     return <Navigate to="/auth" replace />;
   }
 
-  return (
-    <PilotSafetyWrapper>
-      <div className="min-h-screen bg-background pb-20">
-        <Outlet />
-        <MobileNav />
-      </div>
-    </PilotSafetyWrapper>
+  const content = (
+    <div className="min-h-screen bg-background pb-20">
+      <Outlet />
+      <MobileNav />
+    </div>
   );
+
+  // Demo navigation never records or implies consent to the real pilot.
+  return isDemo ? content : <PilotSafetyWrapper>{content}</PilotSafetyWrapper>;
 }
